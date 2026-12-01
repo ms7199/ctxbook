@@ -1,5 +1,6 @@
 """The Streamlit page itself, rendered headlessly with Streamlit's AppTest."""
 
+import importlib.util
 from pathlib import Path
 
 import pytest
@@ -8,11 +9,12 @@ pytest.importorskip("streamlit", reason="dashboard extra not installed")
 
 from streamlit.testing.v1 import AppTest
 
-import ctxbook.dashboard.app as app_module
 from ctxbook.core.service import MemoryService
 from ctxbook.storage.sqlite_store import SqliteStore
 
-APP = app_module.__file__
+# The path only: importing a Streamlit page would *run* it (outside Streamlit, against the
+# default data folder). find_spec locates the file without executing it.
+APP = importlib.util.find_spec("ctxbook.dashboard.app").origin  # type: ignore[union-attr]
 
 
 @pytest.fixture

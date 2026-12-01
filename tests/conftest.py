@@ -75,3 +75,14 @@ def store(make_store: StoreFactory) -> SqliteStore:
 def at(minutes: int) -> datetime:
     """A fixed timestamp ``minutes`` after T0."""
     return T0 + timedelta(minutes=minutes)
+
+
+@pytest.fixture(autouse=True)
+def _never_touch_real_data(
+    tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Every test gets a throwaway CTXBOOK_HOME, so nothing can reach the user's real memory.
+
+    Tests that need a specific folder (e.g. the `home` fixtures) override it again.
+    """
+    monkeypatch.setenv("CTXBOOK_HOME", str(tmp_path_factory.mktemp("ctxbook-home")))
