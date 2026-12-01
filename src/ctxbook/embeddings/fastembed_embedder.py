@@ -5,6 +5,7 @@ slowed down by it, and platforms where it is not installed (Intel Mac + Python 3
 decision D17) get a clear message instead of an import crash.
 """
 
+import logging
 import sys
 from collections.abc import Callable, Sequence
 from pathlib import Path
@@ -64,6 +65,10 @@ class FastembedEmbedder:
                 "ctxbook can run with --no-embeddings (keyword search only), or use Python "
                 "3.12 for full search: `uvx --python 3.12 ctxbook ...`."
             ) from exc
+        # Hugging Face's server adds an "unauthenticated requests" advisory to downloads, which
+        # huggingface_hub logs as a warning (printed twice with our log setup). It is noise for
+        # a public model; errors still show.
+        logging.getLogger("huggingface_hub").setLevel(logging.ERROR)
         if not self.is_downloaded():
             self._notify(
                 f"ctxbook: downloading the embedding model {self._model_name} "

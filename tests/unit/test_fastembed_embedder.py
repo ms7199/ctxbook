@@ -73,3 +73,20 @@ def test_real_model_downloads_once_and_keeps_stdout_clean(
     assert len(query) == DEFAULT_DIM
     assert math.isclose(math.sqrt(sum(v * v for v in query)), 1.0, rel_tol=1e-5)
     assert embedder.is_downloaded()
+
+
+@requires_fastembed
+def test_hugging_face_advisories_are_quiet_but_errors_are_not(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import logging
+
+    import fastembed
+
+    monkeypatch.setattr(fastembed, "TextEmbedding", lambda *a, **k: object())
+    hf = logging.getLogger("huggingface_hub.utils._http")
+
+    FastembedEmbedder(tmp_path, notify=lambda _m: None).load()
+
+    assert not hf.isEnabledFor(logging.WARNING)
+    assert hf.isEnabledFor(logging.ERROR)
