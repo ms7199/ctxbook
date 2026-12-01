@@ -62,4 +62,6 @@ raised the correct-first rate from 85.0% to 96.7%.
   500 tokens.
 - HTTP mode only listens on localhost and keeps the MCP SDK's Host/Origin checks (the SDK enables
   them only for localhost hosts, one more reason other hosts are refused).
+- The optional dashboard only reads (it never writes, expires pending facts or loads the model),
+  listens on `127.0.0.1` only, and runs Streamlit with usage statistics off.
 - No telemetry. The only network access is the one-time model download.

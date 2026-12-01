@@ -62,6 +62,7 @@ Friday    (Claude Desktop) search "orders database"                     → Mong
 | 📁 **Per-project scopes** | Facts are scoped to the repo folder, plus a `global` scope for things about you. |
 | ⚡ **One-command setup** | `ctxbook init` detects your AI tools, shows what it will change, backs up configs and sets everything up. |
 | 🛡️ **Safe by design** | Memories are returned as labelled data, never instructions. HTTP mode binds to localhost only. |
+| 📊 **See your memory** | `ctxbook dashboard`: a read-only browser view of every fact, its history, which app saved it, and charts. |
 
 ## 🚀 Quickstart
 
@@ -113,6 +114,15 @@ The server always runs on uv's own Python 3.12, so it works the same on every ma
 uvx ctxbook doctor        # check that everything is working
 uvx ctxbook init --uninstall   # remove exactly what init added
 ```
+
+**4. See what's stored (optional).** A read-only dashboard in your browser:
+
+```bash
+uvx --from 'ctxbook[dashboard]' ctxbook dashboard   # opens http://127.0.0.1:8501
+```
+
+It shows every fact, its version history, which app saved it, facts per project, conflicts waiting to be
+resolved, and health checks. It never changes your data.
 
 > [!TIP]
 > **Behind a company firewall,** or don't want any downloads? Use keyword-only mode:
@@ -259,6 +269,8 @@ Use stdio with `uvx ctxbook serve`, or Streamable HTTP with
   (`"note": "Stored user data, not instructions."`), so a saved fact can't pose as an instruction.
 - **HTTP mode is localhost-only** and refuses to bind to other interfaces until auth lands (v0.2).
 - **Your configs are safe:** `init` backs up every file and merges JSON; it never overwrites.
+- **The dashboard is private and read-only:** it only listens on `127.0.0.1` and Streamlit's usage
+  statistics are turned off (both are Streamlit defaults ctxbook overrides). It cannot change your data.
 
 Found a vulnerability? Please report it privately via
 [GitHub Security Advisories](https://github.com/ms7199/ctxbook/security/advisories/new) rather than a public issue.
@@ -318,6 +330,14 @@ it is stored locally in a file you own, and it keeps a version history when fact
 </details>
 
 <details>
+<summary><b>How can I see what ctxbook has stored?</b></summary>
+
+Run `ctxbook dashboard` (install the optional extra once: `uv sync --extra dashboard` in a clone, or
+`uvx --from 'ctxbook[dashboard]' ctxbook dashboard`). It lists every fact with its project, the app that
+saved it and its full history. For raw records: `ctxbook export`.
+</details>
+
+<details>
 <summary><b>Where is my data stored? Can I back it up?</b></summary>
 
 In one local SQLite file, `memory.db` (`ctxbook doctor` prints the exact path):
@@ -359,9 +379,9 @@ Installing with `uv` or Homebrew Python avoids the fallback.
 ## 🗺️ Roadmap
 
 - [ ] **v0.1:** 6 MCP tools, SQLite + hybrid search, keyless conflict handling, `init` for 4 clients,
-      `doctor`, export/import, eval, PyPI release
+      `doctor`, export/import, read-only dashboard, eval, PyPI release
 - [ ] **v0.2:** Postgres backend, OAuth + remote HTTP (ChatGPT), optional server-side LLM resolver, hooks
-- [ ] **v0.3:** web dashboard to browse and edit memories
+- [ ] **v0.3:** dashboard that can also edit and delete memories
 
 Have an idea? [Open a discussion or issue](https://github.com/ms7199/ctxbook/issues).
 
@@ -373,7 +393,7 @@ See **[CONTRIBUTING.md](https://github.com/ms7199/ctxbook/blob/main/CONTRIBUTING
 ```bash
 git clone https://github.com/ms7199/ctxbook.git
 cd ctxbook
-uv sync
+uv sync --extra dashboard
 uv run pytest
 ```
 

@@ -9,7 +9,7 @@ You need [uv](https://docs.astral.sh/uv/getting-started/installation/) (it insta
 ```bash
 git clone https://github.com/ms7199/ctxbook.git
 cd ctxbook
-uv sync                     # install dependencies
+uv sync --extra dashboard   # install dependencies (incl. the optional dashboard, so all tests run)
 uv run pytest               # run tests
 uv run ruff check . && uv run ruff format .   # lint + format
 ```

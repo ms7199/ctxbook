@@ -38,6 +38,12 @@ ctxbook", "check ctxbook for ...").
 Pending facts are hidden from search until the AI calls `resolve_memory`. If nobody does, they are
 accepted automatically after 7 days. `ctxbook doctor` lists the ones older than a day.
 
+## "the dashboard needs the optional Streamlit extra"
+
+The dashboard is optional so a normal install stays small. Install it with `uv sync --extra dashboard`
+(in a clone) or run `uvx --from 'ctxbook[dashboard]' ctxbook dashboard`. If port 8501 is busy, use
+`ctxbook dashboard --port 8600`. It only opens on your own computer (`127.0.0.1`).
+
 ## Remove everything
 
 ```bash

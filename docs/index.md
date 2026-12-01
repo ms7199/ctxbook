@@ -29,6 +29,8 @@ Restart your AI tools, tell one of them a fact, then ask another.
 - **Hybrid search**: vector + keyword search merged with Reciprocal Rank Fusion.
 - **Measured**: on ctxbook's conflict set, the correct current answer is ranked first in 96.7% of
   cases and outdated facts never appear in the results. See [Evaluation](evaluation.md).
+- **See your memory**: `ctxbook dashboard` opens a read-only view of every fact, its history and
+  which app saved it. See [Setup](setup.md#see-your-memories-ctxbook-dashboard).
 - **Private and offline**: no account, no telemetry; one model download (about 67 MB) on first
   use, or none at all with `--no-embeddings`.
 
