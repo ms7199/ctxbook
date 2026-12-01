@@ -248,6 +248,7 @@ Use stdio with `uvx ctxbook serve`, or Streamable HTTP with
 | `ctxbook save "fact" --scope myproject` | Save a fact by hand. |
 | `ctxbook export` / `ctxbook import` | Back up or move your memory. |
 | `ctxbook doctor` | Check storage, vector search, embeddings and unresolved facts (changes nothing). |
+| `ctxbook dashboard` | Read-only dashboard in your browser: all facts, history, which app saved what, charts, health. Needs the optional extra: `uv sync --extra dashboard` (or `uvx --from 'ctxbook[dashboard]' ctxbook dashboard`). Localhost only, no usage statistics. |
 
 ## 🔒 Privacy & security
 

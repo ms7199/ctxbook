@@ -72,3 +72,32 @@ def test_source_app_is_cli(runner: CliRunner, home: Path) -> None:
     store = SqliteStore(home / "memory.db", embed_model=None, embed_dim=None)
     assert store.get(1).source_app == "cli"  # type: ignore[union-attr]
     store.close()
+
+
+def test_dashboard_is_localhost_only_without_usage_stats() -> None:
+    from ctxbook.cli.main import dashboard_command
+
+    command = dashboard_command(9999, open_browser=False)
+
+    assert command[command.index("--server.address") + 1] == "127.0.0.1"
+    assert command[command.index("--browser.gatherUsageStats") + 1] == "false"
+    assert command[command.index("--server.port") + 1] == "9999"
+    assert command[command.index("--server.headless") + 1] == "true"
+
+
+def test_dashboard_without_extra_explains(
+    runner: CliRunner, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import importlib.util
+
+    real = importlib.util.find_spec
+    monkeypatch.setattr(
+        importlib.util,
+        "find_spec",
+        lambda name, *a: None if name == "streamlit" else real(name, *a),
+    )
+
+    result = runner.invoke(app, ["dashboard"])
+
+    assert result.exit_code == 1
+    assert "uv sync --extra dashboard" in result.output

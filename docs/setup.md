@@ -89,3 +89,18 @@ Set `CTXBOOK_HOME=/some/folder` to keep everything in one folder instead.
 ctxbook export backup.jsonl   # every fact with its full history
 ctxbook import backup.jsonl   # restore or move; importing twice adds nothing
 ```
+
+## See your memories: `ctxbook dashboard`
+
+```bash
+uv sync --extra dashboard         # from a clone of the repo, once
+uv run ctxbook dashboard          # opens http://127.0.0.1:8501
+# or, without a clone:  uvx --from 'ctxbook[dashboard]' ctxbook dashboard
+```
+
+A read-only page with: totals (active, pending, replaced, forgotten), a searchable and filterable
+table of facts, each fact's full version history, facts per AI app and per project, changes per
+day, conflicts waiting for resolution, and the `doctor` health checks. It never changes your data.
+
+Streamlit (the optional extra) listens on every network interface and sends usage statistics by
+default; `ctxbook dashboard` always starts it on `127.0.0.1` with usage statistics turned off.

@@ -1,5 +1,7 @@
 """ctxbook command-line interface."""
 
+import contextlib
+import sys
 from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import UTC, datetime
@@ -206,6 +208,48 @@ def _download_model() -> None:
         FastembedEmbedder(resolve_paths().model_cache_dir, notify=typer.echo).load()
     except CtxbookError as exc:
         typer.secho(f"Warning: {exc}", fg=typer.colors.YELLOW, err=True)
+
+
+DASHBOARD_HOST = "127.0.0.1"
+
+
+def dashboard_command(port: int, *, open_browser: bool) -> list[str]:
+    """Streamlit command for the dashboard: localhost only, no usage statistics.
+
+    Streamlit's defaults are to listen on every network interface and to send usage
+    statistics (checked on 1.67.0); both are overridden here.
+    """
+    import importlib.util
+
+    spec = importlib.util.find_spec("ctxbook.dashboard.app")
+    assert spec is not None and spec.origin is not None
+    command = [sys.executable, "-m", "streamlit", "run", spec.origin]
+    command += ["--server.address", DASHBOARD_HOST, "--server.port", str(port)]
+    command += ["--server.headless", "false" if open_browser else "true"]
+    command += ["--browser.gatherUsageStats", "false"]
+    return command
+
+
+@app.command()
+def dashboard(
+    port: Annotated[int, typer.Option(help="Local port for the dashboard.")] = 8501,
+    no_browser: Annotated[
+        bool, typer.Option("--no-browser", help="Don't open a browser window.")
+    ] = False,
+) -> None:
+    """Open a read-only dashboard of your memories in the browser (needs the dashboard extra)."""
+    import importlib.util
+    import subprocess
+
+    if importlib.util.find_spec("streamlit") is None:
+        raise _fail(
+            "the dashboard needs the optional Streamlit extra. Install it with "
+            "`uv sync --extra dashboard` (from the repo) or run "
+            "`uvx --from 'ctxbook[dashboard]' ctxbook dashboard`."
+        )
+    typer.echo(f"ctxbook dashboard: http://{DASHBOARD_HOST}:{port}  (Ctrl+C to stop)", err=True)
+    with contextlib.suppress(KeyboardInterrupt):  # Ctrl+C stops the dashboard cleanly
+        subprocess.run(dashboard_command(port, open_browser=not no_browser), check=False)
 
 
 @app.command()

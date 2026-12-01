@@ -32,6 +32,10 @@ dependencies = [
     "platformdirs>=4",
 ]
 
+[project.optional-dependencies]
+# `ctxbook dashboard` (decision D23): optional, so a normal install stays small.
+dashboard = ["streamlit>=1.40"]
+
 [project.urls]
 Homepage = "https://github.com/ms7199/ctxbook"
 Issues = "https://github.com/ms7199/ctxbook/issues"
