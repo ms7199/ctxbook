@@ -1,18 +1,14 @@
 """The dataset is valid and reproducible; the harness measures correctly."""
 
 import json
-import sys
 from pathlib import Path
 
+import build_conflicts
 import pytest
+from harness import CONFIGS, Dataset, Result, run_config
 
-EVAL = Path(__file__).resolve().parents[2] / "eval"
-sys.path.insert(0, str(EVAL))
-
-import build_conflicts  # noqa: E402
-from harness import CONFIGS, Dataset, Result, run_config  # noqa: E402
-
-from tests.fakes import FakeEmbedder  # noqa: E402
+from tests.eval.conftest import EVAL
+from tests.fakes import FakeEmbedder
 
 TOY = [
     {

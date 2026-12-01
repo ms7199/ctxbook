@@ -16,6 +16,21 @@ The report below is included straight from `eval/results/conflicts.md`:
 
 --8<-- "eval/results/conflicts.md"
 
+## With a real LLM (Groq)
+
+Two more harnesses use a real model. Both need `GROQ_API_KEY` (put it in the gitignored `.env`
+file, never in a chat) and cache every reply in `eval/.cache`, so re-runs are free:
+
+- `make eval-longmemeval`: the 78 knowledge-update questions of LongMemEval (MIT). An LLM extracts
+  facts from each chat session (user turns only: all evidence is there), ctxbook stores them,
+  **a real LLM settles flagged conflicts** (no oracle), and answers are judged against the gold
+  answer. Compares hybrid search with and without conflict handling.
+- `make eval-usage`: 20 scripted requests to a model that sees ctxbook's real tools, with and
+  without the memory rule: does it save durable facts, search before tasks, and leave small talk
+  alone?
+
+Results will be added here once they have been run; none are reported before that.
+
 ## Limits
 
 - The dataset is synthetic and template-based. The tuned settings are re-checked on LongMemEval

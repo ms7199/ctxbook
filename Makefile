@@ -1,4 +1,4 @@
-.PHONY: install test lint format eval eval-quick docs
+.PHONY: install test lint format eval eval-quick eval-longmemeval eval-usage docs
 
 install:
 	uv sync
@@ -19,6 +19,13 @@ eval:
 
 eval-quick:
 	uv run python eval/run.py --quick
+
+# Need GROQ_API_KEY (in .env or the environment); LLM replies are cached in eval/.cache
+eval-longmemeval:
+	uv run python eval/longmemeval.py
+
+eval-usage:
+	uv run python eval/rule_usage.py
 
 docs:
 	uv run --group docs mkdocs build --strict
