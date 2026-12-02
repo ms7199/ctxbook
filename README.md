@@ -364,7 +364,7 @@ Installing with `uv` or Homebrew Python avoids the fallback.
 
 ## 🗺️ Roadmap
 
-- [ ] **v0.1:** 6 MCP tools, SQLite + hybrid search, keyless conflict handling, `init` for 4 clients,
+- [x] **v0.1:** 6 MCP tools, SQLite + hybrid search, keyless conflict handling, `init` for 4 clients,
       `doctor`, export/import, read-only dashboard, eval, PyPI release
 - [ ] **v0.2:** Postgres backend, OAuth + remote HTTP (ChatGPT), optional server-side LLM resolver, hooks
 - [ ] **v0.3:** dashboard that can also edit and delete memories
