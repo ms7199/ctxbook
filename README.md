@@ -10,7 +10,7 @@ and any other [MCP](https://modelcontextprotocol.io) client.
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/ms7199/ctxbook/blob/main/LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
 [![MCP](https://img.shields.io/badge/MCP-server-8A2BE2.svg)](https://modelcontextprotocol.io)
-[![Status: pre-release](https://img.shields.io/badge/status-pre--release-orange.svg)](https://github.com/ms7199/ctxbook/blob/main/docs/steps-v0.1.md)
+[![PyPI](https://img.shields.io/pypi/v/ctxbook.svg)](https://pypi.org/project/ctxbook/)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/ms7199/ctxbook/blob/main/CONTRIBUTING.md)
 
 [Quickstart](#-quickstart) ·
@@ -22,15 +22,6 @@ and any other [MCP](https://modelcontextprotocol.io) client.
 </div>
 
 ---
-
-> [!WARNING]
-> **🚧 Pre-release.** ctxbook is being built in the open and **v0.1 is not on PyPI yet**.
-> **Built and tested so far:** storage with fact history, hybrid search, conflict handling, the 6 MCP
-> tools, and the `serve` / `save` / `export` / `import` / `doctor` commands.
-> **Also built:** `ctxbook init` (automatic setup for 4 AI tools) and `init --uninstall`.
-> **Next:** the evaluation, then the PyPI release.
-> Progress is tracked in [docs/steps-v0.1.md](https://github.com/ms7199/ctxbook/blob/main/docs/steps-v0.1.md). Until the release, use the GitHub install
-> shown in the Quickstart.
 
 ## 🤔 The problem
 
@@ -85,11 +76,6 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 ```bash
 uvx ctxbook init
 ```
-
-> [!NOTE]
-> **Until the PyPI release**, install straight from GitHub instead:
-> `uvx --from git+https://github.com/ms7199/ctxbook ctxbook init`
-> (`init` notices where it was installed from and sets your AI tools up the same way.)
 
 `init` will:
 

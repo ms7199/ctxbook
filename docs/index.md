@@ -16,9 +16,6 @@ uvx ctxbook init      # detect your AI tools, preview changes, back up, configur
 uvx ctxbook doctor    # check everything works
 ```
 
-!!! note "Before the PyPI release"
-    Install from GitHub instead: `uvx --from git+https://github.com/ms7199/ctxbook ctxbook init`.
-
 Restart your AI tools, tell one of them a fact, then ask another.
 
 ## Why it is different

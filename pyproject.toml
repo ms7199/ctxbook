@@ -1,6 +1,6 @@
 [project]
 name = "ctxbook"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Local-first shared memory for MCP clients, with versioned facts."
 readme = "README.md"
 license = "MIT"
