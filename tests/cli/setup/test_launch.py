@@ -49,10 +49,10 @@ def test_detect_source_windows_drive_letter() -> None:
     assert detect_source(json.dumps(info)) == r"C:\Users\me\ctxbook"
 
 
-def test_server_command_uses_managed_python_312() -> None:
+def test_server_command_pins_python_312_without_managed_python() -> None:
+    """No --managed-python: it conflicts with a user's UV_PYTHON_PREFERENCE (D24)."""
     assert server_command("/bin/uvx", "ctxbook", no_embeddings=False) == [
         "/bin/uvx",
-        "--managed-python",
         "--python",
         "3.12",
         "--from",

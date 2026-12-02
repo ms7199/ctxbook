@@ -1,9 +1,12 @@
 """The command AI clients run to start ctxbook.
 
-Always ``<absolute uvx> --managed-python --python 3.12 --from <source> ctxbook serve``:
+Always ``<absolute uvx> --python 3.12 --from <source> ctxbook serve``:
 - absolute path, because clients may start servers with a different PATH;
-- uv-managed Python 3.12, because some Pythons cannot load SQLite extensions and Intel Macs
-  have no embedding runtime for Python 3.14+ (decision D17);
+- Python 3.12, because Intel Macs have no embedding runtime for Python 3.14+ (decision D17);
+- no ``--managed-python``: uv refuses it when the user has ``UV_PYTHON_PREFERENCE`` set, and a
+  config cannot unset that variable (empty values are rejected), so the server would not start
+  (decision D24). If uv picks a Python that cannot load SQLite extensions, ctxbook uses its
+  numpy fallback: same results, a little slower;
 - ``--from`` the same place this ctxbook was installed from (PyPI, git or a local folder).
 """
 
@@ -47,7 +50,7 @@ def current_source() -> str:
 
 
 def server_command(uvx: str, source: str, *, no_embeddings: bool) -> list[str]:
-    command = [uvx, "--managed-python", "--python", SERVER_PYTHON, "--from", source]
+    command = [uvx, "--python", SERVER_PYTHON, "--from", source]
     command += [PACKAGE, "serve"]
     if no_embeddings:
         command.append("--no-embeddings")

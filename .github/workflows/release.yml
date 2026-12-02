@@ -30,7 +30,7 @@ jobs:
       - run: uv run pytest
       - run: uv build
       - name: Smoke-test the built wheel in a clean environment
-        run: uvx --managed-python --python 3.12 --from dist/*.whl ctxbook --version
+        run: uvx --python 3.12 --from dist/*.whl ctxbook --version
       - uses: actions/upload-artifact@v7
         with:
           name: dist

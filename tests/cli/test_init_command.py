@@ -32,7 +32,6 @@ def test_init_then_uninstall(runner: CliRunner, fake_home: Path) -> None:
     assert entry == {
         "command": "/fake/bin/uvx",
         "args": [
-            "--managed-python",
             "--python",
             "3.12",
             "--from",

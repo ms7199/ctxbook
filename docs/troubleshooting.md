@@ -14,8 +14,8 @@ just less precisely. Once downloaded, the model is cached and works offline.
 
 Some Pythons cannot load SQLite extensions (macOS system Python, python.org installers, some CI
 images). ctxbook then switches to a numpy fallback automatically: the results are the same, only
-slower, which is fine for a personal memory. Servers started by `init` always use uv's own
-Python 3.12, which can load extensions.
+slower, which is fine for a personal memory. Python installed by uv can load extensions; to make
+uv prefer it, run `uv python install 3.12` once.
 
 ## Intel Mac with Python 3.14: keyword-only
 

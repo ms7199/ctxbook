@@ -11,7 +11,7 @@ from ctxbook.cli.setup.run import load_manifest, run_init, run_uninstall
 from ctxbook.rules import MEMORY_RULE
 from tests.cli.setup.conftest import CLAUDE, UVX, FakeMachine
 
-COMMAND = [UVX, "--managed-python", "--python", "3.12", "--from", "ctxbook", "ctxbook", "serve"]
+COMMAND = [UVX, "--python", "3.12", "--from", "ctxbook", "ctxbook", "serve"]
 ENTRY = {"command": UVX, "args": COMMAND[1:]}
 
 
@@ -66,7 +66,7 @@ def test_claude_code_without_cli_prints_the_command(machine: FakeMachine, data_d
 
     assert machine.ran == []
     [note] = plans[0].notes  # type: ignore[attr-defined]
-    assert "claude mcp add --scope user ctxbook -- /opt/uv/bin/uvx --managed-python" in note
+    assert "claude mcp add --scope user ctxbook -- /opt/uv/bin/uvx --python 3.12" in note
     assert (machine.home / ".claude" / "CLAUDE.md").exists()  # rule still written
 
 

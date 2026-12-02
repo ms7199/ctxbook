@@ -43,12 +43,13 @@ Finally, `init` downloads the embedding model once so the first search is fast.
 Every client gets the same command:
 
 ```
-<absolute path to uvx> --managed-python --python 3.12 --from <source> ctxbook serve
+<absolute path to uvx> --python 3.12 --from <source> ctxbook serve
 ```
 
-An absolute path, because clients may start servers with a different `PATH`; uv's own Python
-3.12, because some Pythons cannot load SQLite extensions and Intel Macs have no embedding runtime
-for Python 3.14+.
+An absolute path, because clients may start servers with a different `PATH`; Python 3.12, because
+Intel Macs have no embedding runtime for Python 3.14+. ctxbook does not force uv's own Python
+(`--managed-python`): uv refuses that flag when you have `UV_PYTHON_PREFERENCE` set. If uv picks a
+Python that cannot load SQLite extensions, ctxbook uses its built-in fallback (same results).
 
 ### Undo: `ctxbook init --uninstall`
 
@@ -65,7 +66,7 @@ Use the same command as above in any MCP client's config, for example:
   "mcpServers": {
     "ctxbook": {
       "command": "/absolute/path/to/uvx",
-      "args": ["--managed-python", "--python", "3.12", "--from", "ctxbook", "ctxbook", "serve"]
+      "args": ["--python", "3.12", "--from", "ctxbook", "ctxbook", "serve"]
     }
   }
 }
